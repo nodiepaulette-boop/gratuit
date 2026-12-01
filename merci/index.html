@@ -81,7 +81,8 @@ if (r){
   document.querySelector(".hero p").textContent = "Choisis ta ressource dans la liste, le PDF s'ouvre dès que tu cliques.";
 }
 document.getElementById("autres").innerHTML = R.filter(x => x !== r).map(x =>
-  `<a href="${pdf(x)}" target="_blank" rel="noopener"><span class="tile">${x.mot}</span><span>${x.titre}</span></a>`).join("");
+  `<a href="${pdf(x)}" target="_blank" rel="noopener"><span class="tile">${x.mot}</span><span>${x.titre}</span></a>` +
+  (x.zip ? `<a href="../cadeaux/${x.zip}" download><span class="tile">${x.mot}</span><span>Le skill qui va avec (.zip)</span></a>` : "")).join("");
 
 // Inscription = "Lead" pour les pixels, seulement si les cookies ont été acceptés sur la page d'accueil
 (function(){
