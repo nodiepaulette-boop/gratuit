@@ -77,6 +77,7 @@ if (r){
      ${r.zip ? `<p class="p" style="margin:18px 0 12px">Et le skill qui va avec le guide :</p><a class="btn" href="../cadeaux/${r.zip}" download>Télécharger le skill (.zip)</a>` : ""}</div>`;
   document.getElementById("autresTitre").textContent = "Les autres ressources, en accès libre pour toi";
 } else {
+  document.querySelector("h1").textContent = "Tes ressources gratuites";
   document.querySelector(".hero p").textContent = "Choisis ta ressource dans la liste, le PDF s'ouvre dès que tu cliques.";
 }
 document.getElementById("autres").innerHTML = R.filter(x => x !== r).map(x =>
