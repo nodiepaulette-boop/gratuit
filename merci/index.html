@@ -73,7 +73,8 @@ const r = R.find(x => x.mot === mot);
 if (r){
   document.getElementById("choix").innerHTML =
     `<div class="box"><p class="t">${r.titre}</p><p class="p">${r.phrase}</p>
-     <a class="btn" href="${pdf(r)}" target="_blank" rel="noopener" download>Télécharger le PDF</a></div>`;
+     <a class="btn" href="${pdf(r)}" target="_blank" rel="noopener" download>Télécharger le PDF</a>
+     ${r.zip ? `<p class="p" style="margin:18px 0 12px">Et le skill qui va avec le guide :</p><a class="btn" href="../cadeaux/${r.zip}" download>Télécharger le skill (.zip)</a>` : ""}</div>`;
   document.getElementById("autresTitre").textContent = "Les autres ressources, en accès libre pour toi";
 } else {
   document.querySelector(".hero p").textContent = "Choisis ta ressource dans la liste, le PDF s'ouvre dès que tu cliques.";
