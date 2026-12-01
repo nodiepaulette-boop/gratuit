@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ressources gratuites | Paulette Fotsing</title>
+<meta name="description" content="Tape le mot entendu dans ma vidéo et récupère la ressource gratuite.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+/* Identité visuelle reprise de paulettefotsing.com : fond nuit violette, violet #a855f0, orange #ffa51f, Archivo + Poppins */
+:root{
+  color-scheme:dark;
+  --bg:#100d17; --card:#1f1a2c; --ink:#f7f3fc; --muted:#c8bfd8; --soft:#8c8399; --line:#2f2742;
+  --accent:#a855f0; --accent-deep:#7e22ce; --orange:#ffa51f; --accent-soft:rgba(168,85,240,.22); --tile:#2a2140; --focus:#a855f0;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg) radial-gradient(ellipse 80% 45% at 50% -5%,rgba(126,34,206,.35),transparent 70%) no-repeat;color:var(--ink);font-family:Poppins,system-ui,sans-serif;font-weight:300;line-height:1.55;-webkit-font-smoothing:antialiased;min-height:100vh}
+.wrap{max-width:640px;margin:0 auto;padding:24px max(16px,env(safe-area-inset-left,0px)) 64px}
+header.top{display:flex;align-items:center;gap:12px}
+header.top img{width:44px;height:44px;border-radius:50%;object-fit:cover;border:2px solid var(--accent)}
+.logo{font-family:Poppins,sans-serif;line-height:1.05;font-size:13px;color:var(--ink)}
+.logo b{display:block;font-family:Archivo,sans-serif;font-weight:800;font-size:16px;letter-spacing:.01em}
+.logo b i{font-style:normal;color:var(--orange)}
+.hero{text-align:center;margin:44px 0 24px}
+.eyebrow{color:var(--accent);font-family:Archivo,sans-serif;font-weight:600;font-size:14px}
+h1{font-family:Archivo,Impact,sans-serif;font-weight:800;font-size:clamp(30px,7.5vw,44px);line-height:1.05;letter-spacing:-.02em;margin:10px 0 12px}
+.hero p{color:var(--muted);margin:0}
+form{position:relative;margin-top:26px}
+form svg{position:absolute;left:16px;top:50%;transform:translateY(-50%);color:var(--muted)}
+input[type=search]{width:100%;font:inherit;font-weight:400;font-size:17px;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:999px;padding:16px 20px 16px 48px;outline:none;-webkit-appearance:none}
+input[type=search]::placeholder{color:var(--soft)}
+input[type=search]:focus{border-color:var(--focus);box-shadow:0 0 0 4px var(--accent-soft),0 0 28px rgba(168,85,240,.35)}
+h2{font-family:Archivo,sans-serif;font-size:13px;color:var(--soft);margin:32px 0 10px;font-weight:600}
+.list{display:flex;flex-direction:column;gap:10px}
+a.res{display:flex;gap:14px;align-items:center;text-decoration:none;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px;transition:transform .12s,border-color .12s}
+a.res:hover{transform:translateY(-1px);border-color:var(--accent)}
+a.res.best{border:2px solid var(--accent);padding:14px;box-shadow:0 0 32px rgba(168,85,240,.25)}
+.tile{flex:0 0 76px;height:76px;border-radius:12px;background:linear-gradient(145deg,var(--accent-deep),#3b1764);display:grid;place-items:center;text-align:center;font-family:Archivo,sans-serif;font-weight:800;font-size:10px;letter-spacing:.02em;color:#fff;text-transform:uppercase;padding:2px}
+.res .t{font-family:Archivo,sans-serif;font-weight:600;font-size:16px;margin:0 0 2px}
+.res .p{color:var(--muted);font-size:14px;margin:0}
+.res .go{display:inline-block;margin-top:6px;color:var(--orange);font-weight:500;font-size:14px}
+.empty{background:var(--card);border:1px dashed var(--line);border-radius:16px;padding:18px;color:var(--muted);text-align:center}
+footer{text-align:center;color:var(--soft);font-size:13px;margin-top:48px}
+.consent{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));max-width:560px;margin:0 auto;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;box-shadow:0 6px 24px rgba(0,0,0,.4);font-size:14px;z-index:10}
+.consent p{margin:0 0 10px;color:var(--ink)}
+.consent .b{display:flex;gap:8px;flex-wrap:wrap}
+.consent button{font:inherit;font-weight:500;border-radius:999px;padding:10px 18px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;min-height:44px}
+.consent button.ok{background:var(--accent);border-color:var(--accent);color:#fff}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top"><img src="paulette.jpg" alt="Paulette Fotsing" width="44" height="44"><span class="logo">Paulette<b>FOTSING<i>.</i></b></span></header>
+
+  <section class="hero">
+    <div class="eyebrow">Gratuit, à télécharger tout de suite</div>
+    <h1>Quelle ressource tu cherches&nbsp;?</h1>
+    <p>Tape le mot que j'ai dit dans la vidéo. Tu ne l'as plus en tête ? Écris avec tes mots ce que tu cherches.</p>
+    <form role="search" onsubmit="event.preventDefault()">
+      <label for="q" style="position:absolute;left:-9999px">Ce que tu cherches</label>
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="q" type="search" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" maxlength="120" placeholder="Ex : canvas, mes dépenses, monter mes vidéos…">
+    </form>
+  </section>
+
+  <div id="results"></div>
+  <h2 id="allTitle">Toutes les ressources</h2>
+  <div class="list" id="all"></div>
+
+  <footer>Tu laisses ton nom, ton prénom et ton e-mail, et la ressource arrive dans ta boîte.</footer>
+</div>
+
+<div class="consent" id="consent" hidden>
+  <p>J'utilise des cookies de mesure (Meta et TikTok) pour savoir quelles vidéos t'amènent ici et pour mes publicités. Tu peux refuser, la page marche pareil.</p>
+  <div class="b"><button class="ok" id="cOk" type="button">J'accepte</button><button id="cNo" type="button">Je refuse</button></div>
+</div>
+
+<script src="ressources.js"></script>
+<script>
+const R = window.RESSOURCES || [];
+const norm = s => (s||"").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[^a-z0-9 ]+/g," ").trim();
+const STOP = new Set("le la les un une des de du d l et ou a au aux en dans pour par sur avec sans mon ma mes ton ta tes son sa ses je tu il elle on nous vous ils me te se ce cette ces qui que quoi comment faire veux voudrais cherche plus moins tout tous est sont avoir etre fiche guide".split(" "));
+
+R.forEach(r => {
+  r._mot = norm(r.mot);
+  r._words = norm([r.mot, r.synonymes, r.titre, r.phrase, r.type].join(" ")).split(/\s+/).filter(w => w.length > 2);
+});
+
+function score(r, toks){
+  let s = 0;
+  for (const t of toks){
+    if (t === r._mot) { s += 100; continue; }
+    for (const w of r._words){
+      if (w === t) { s += 6; break; }
+      if (t.length >= 4 && (w.startsWith(t) || t.startsWith(w) && w.length >= 4)) { s += 3; break; }
+    }
+  }
+  return s;
+}
+
+function href(r){ return r.lien || window.CAPTURE || ("#" + r._mot); }
+
+function card(r, best){
+  return `<a class="res${best ? " best" : ""}" href="${href(r)}">
+    <div class="tile">${r.mot}</div>
+    <div><p class="t">${r.titre}</p><p class="p">${r.phrase}</p>${best ? '<span class="go">Recevoir gratuitement →</span>' : ""}</div></a>`;
+}
+
+document.getElementById("all").innerHTML = R.map(r => card(r, false)).join("");
+
+const box = document.getElementById("results");
+const input = document.getElementById("q");
+
+function search(){
+  const q = norm(input.value);
+  const url = new URL(location); q ? url.searchParams.set("q", input.value) : url.searchParams.delete("q");
+  history.replaceState(null, "", url);
+  if (!q){ box.innerHTML = ""; return; }
+  const toks = q.split(/\s+/).filter(t => t.length > 1 && !STOP.has(t));
+  const ranked = R.map(r => ({r, s: score(r, toks.length ? toks : [q])})).filter(x => x.s > 0).sort((a,b) => b.s - a.s);
+  if (!ranked.length){
+    box.innerHTML = `<h2>Ce que tu cherches</h2><div class="empty">Je n'ai rien trouvé pour « ${input.value.replace(/</g,"&lt;")} ». Vérifie l'orthographe du mot, ou regarde la liste juste en dessous.</div>`;
+    return;
+  }
+  let html = `<h2>Ce que tu cherches</h2><div class="list">${card(ranked[0].r, true)}</div>`;
+  const others = ranked.slice(1, 3);
+  if (others.length) html += `<h2>Ça peut aussi t'intéresser</h2><div class="list">${others.map(x => card(x.r, false)).join("")}</div>`;
+  box.innerHTML = html;
+}
+
+input.addEventListener("input", search);
+const start = new URL(location).searchParams.get("q") || "";
+if (start){ input.value = start; search(); } else { input.focus(); }
+
+// On garde le mot choisi pour la page merci/
+document.addEventListener("click", e => {
+  const a = e.target.closest && e.target.closest("a.res");
+  if (!a) return;
+  try { localStorage.setItem("choix", a.querySelector(".tile").textContent.trim()); } catch(_) {}
+}, true);
+
+// Consentement cookies + pixels
+{
+  const P = window.PIXELS || {};
+  const has = P.meta || P.tiktok;
+  const get = () => { try { return localStorage.getItem("consent"); } catch(e) { return null; } };
+  const set = v => { try { localStorage.setItem("consent", v); } catch(e) {} };
+  function loadPixels(){
+    if (P.meta){
+      !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+      fbq('init', P.meta); fbq('track', 'PageView');
+    }
+    if (P.tiktok){
+      !function(w,d,t){w.TiktokAnalyticsObject=t;var ttq=w[t]=w[t]||[];ttq.methods=["page","track","identify","instances","debug","on","off","once","ready","alias","group","enableCookie","disableCookie"];ttq.setAndDefer=function(t,e){t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}};for(var i=0;i<ttq.methods.length;i++)ttq.setAndDefer(ttq,ttq.methods[i]);ttq.load=function(e){var n="https://analytics.tiktok.com/i18n/pixel/events.js";ttq._i=ttq._i||{};ttq._i[e]=[];ttq._i[e]._u=n;var o=d.createElement("script");o.type="text/javascript";o.async=!0;o.src=n+"?sdkid="+e+"&lib="+t;var a=d.getElementsByTagName("script")[0];a.parentNode.insertBefore(o,a)};ttq.load(P.tiktok);ttq.page()}(window,document,"ttq");
+    }
+  }
+  // Clic sur une ressource = "Lead" envoyé aux pixels (si acceptés)
+  document.addEventListener("click", e => {
+    const a = e.target.closest && e.target.closest("a.res");
+    if (!a || get() !== "yes") return;
+    const mot = a.querySelector(".tile")?.textContent || "";
+    try { window.fbq && fbq("track", "ViewContent", { content_name: mot }); } catch(_) {}
+    try { window.ttq && ttq.track("ClickButton", { content_name: mot }); } catch(_) {}
+  });
+  const box = document.getElementById("consent");
+  if (has){
+    const c = get();
+    if (c === "yes") loadPixels();
+    else if (c !== "no") box.hidden = false;
+    document.getElementById("cOk").onclick = () => { set("yes"); box.hidden = true; loadPixels(); };
+    document.getElementById("cNo").onclick = () => { set("no"); box.hidden = true; };
+  }
+}
+</script>
+</body>
+</html>
