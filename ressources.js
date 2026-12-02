@@ -8,7 +8,7 @@ window.PIXELS = { meta: "1082055214895511", tiktok: "" };
 window.CAPTURE = "https://paulettefotsing-nodiemedia.systeme.io/86d5cb5d";
 
 window.RESSOURCES = [
-  { mot: "canvas", type: "Fiche", titre: "Créer un visuel avec Claude", phrase: "Ta bannière et ton petit éditeur visuel, faits en code, sans ouvrir Canva.", synonymes: "canva design banniere visuel image editeur graphisme", lien: "" },
+  { mot: "canva", type: "Fiche", titre: "Créer un visuel avec Claude", phrase: "Ta bannière et ton petit éditeur visuel, faits en code, sans ouvrir Canva.", synonymes: "canva design banniere visuel image editeur graphisme", lien: "" },
   { mot: "composants", type: "Sélection", titre: "Des bibliothèques pour animer tes sites", phrase: "Les composants que j'utilise pour donner du mouvement à une page web.", synonymes: "site web animation composant bibliotheque ui page", lien: "" },
   { mot: "modeles", type: "Guide", titre: "Comprendre et comparer les modèles IA ouverts", phrase: "Pour savoir quel modèle ouvert choisir et pourquoi.", synonymes: "modele open source llm comparer gratuit local ia ouverte", lien: "" },
   { mot: "connect", type: "Fiche", titre: "Connecter tes outils à Claude", phrase: "Gmail, Notion, ton agenda : les brancher à Claude pas à pas.", synonymes: "connecter connecteur outils brancher mcp gmail notion integration", lien: "" },
