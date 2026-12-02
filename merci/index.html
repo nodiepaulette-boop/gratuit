@@ -54,9 +54,6 @@ h2{font-family:Archivo,sans-serif;font-weight:600;font-size:15px;color:var(--sof
 
   <div id="choix"></div>
 
-  <h2 id="autresTitre">Toutes mes ressources gratuites</h2>
-  <div class="list" id="autres"></div>
-
   <a class="back" href="../">Chercher un autre mot</a>
 </div>
 
@@ -75,14 +72,10 @@ if (r){
     `<div class="box"><p class="t">${r.titre}</p><p class="p">${r.phrase}</p>
      <a class="btn" href="${pdf(r)}" target="_blank" rel="noopener" download>Télécharger le PDF</a>
      ${r.zip ? `<p class="p" style="margin:18px 0 12px">Et le skill qui va avec le guide :</p><a class="btn" href="../cadeaux/${r.zip}" download>Télécharger le skill (.zip)</a>` : ""}</div>`;
-  document.getElementById("autresTitre").textContent = "Les autres ressources, en accès libre pour toi";
 } else {
-  document.querySelector("h1").textContent = "Tes ressources gratuites";
-  document.querySelector(".hero p").textContent = "Choisis ta ressource dans la liste, le PDF s'ouvre dès que tu cliques.";
+  document.querySelector("h1").textContent = "Ta ressource arrive par e-mail";
+  document.querySelector(".hero p").textContent = "Regarde dans ta boîte mail, et dans les spams si tu ne la vois pas d'ici quelques minutes.";
 }
-document.getElementById("autres").innerHTML = R.filter(x => x !== r).map(x =>
-  `<a href="${pdf(x)}" target="_blank" rel="noopener"><span class="tile">${x.mot}</span><span>${x.titre}</span></a>` +
-  (x.zip ? `<a href="../cadeaux/${x.zip}" download><span class="tile">${x.mot}</span><span>Le skill qui va avec (.zip)</span></a>` : "")).join("");
 
 // Inscription = "Lead" pour les pixels, seulement si les cookies ont été acceptés sur la page d'accueil
 (function(){
